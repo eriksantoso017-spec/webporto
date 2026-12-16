@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useIsMobileDevice } from "@/hooks/useDeviceType";
 import {
@@ -16,6 +16,8 @@ import {
   ArrowUp,
   ArrowDown,
   Facebook,
+  Languages,
+  Loader2,
 } from "lucide-react";
 import {
   Button,
@@ -24,8 +26,15 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/Components";
-import { imageProjects, videoProjects } from "@/data/portfolioData";
+import {
+  imageProjects,
+  videoProjects,
+  educationList as education,
+  experienceList as experiences,
+} from "@/data/portfolioData";
 import dynamic from "next/dynamic";
+import YouTubeShowcase from "@/components/YouTubeShowcase";
+import GitHubShowcase from "@/components/GitHubShowcase";
 import {
   getAbbreviation,
   getFirstWordAbbreviation,
@@ -109,37 +118,6 @@ const softSkills = [
   { name: "Creativity", icon: "/icons/icon-skills/creativity.svg" },
 ];
 
-const education = [
-  {
-    id: 1,
-    degree: "Jurusan IPS",
-    institution: "MAN Sidoarjo",
-    year: "2019-2022",
-    icon: "/icons/mansda.svg",
-    gradientClass: "from-green-500 to-yellow-400",
-  },
-  {
-    id: 2,
-    degree: "S-1 Ilmu Komunikasi",
-    institution: "Universitas Brawijaya",
-    year: "2022-Now",
-    icon: "/icons/brawijaya.svg",
-    gradientClass: "from-blue-700 to-amber-500",
-  },
-];
-
-const experiences = [
-  {
-    id: 1,
-    title: "Designer",
-    company: "Brawijaya English Tournament 2023",
-    year: "2023",
-    description:
-      "Mengubah tema website BET 2023 dan mendesain beberapa konten instagram",
-    gradientClass: "from-purple-600 to-pink-600",
-  },
-];
-
 const contacts = [
   {
     name: "Email",
@@ -156,7 +134,7 @@ const contacts = [
   {
     name: "GitHub",
     icon: Github,
-    link: "https://github.com/eriksantoso17",
+    link: "https://github.com/eriksantoso017-spec",
     color: "bg-gray-700",
   },
   {
@@ -196,9 +174,9 @@ const usePagination = (items, loadMoreCount, currentPage) => {
 
   const displayedItems = shouldShowPagination
     ? items.slice(
-        (currentPage - 1) * ITEMS_PER_PAGE,
-        currentPage * ITEMS_PER_PAGE
-      )
+      (currentPage - 1) * ITEMS_PER_PAGE,
+      currentPage * ITEMS_PER_PAGE
+    )
     : items.slice(0, itemsToShow);
 
   const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
@@ -259,9 +237,8 @@ const BackToTopButton = () => (
 const CloseButton = ({ onClick, minimized = false }) => (
   <Button
     onClick={onClick}
-    className={`action-btn action-btn-close bg-gray-900 text-white hover:bg-gray-800 border border-gray-700 hover:border-red-500 w-10 h-10 md:w-auto md:h-auto md:px-2 md:py-1.5 p-0 rounded-lg animate-pulse-slow transition-all duration-300 group ${
-      minimized ? "action-btn-minimized" : ""
-    }`}
+    className={`action-btn action-btn-close bg-gray-900 text-white hover:bg-gray-800 border border-gray-700 hover:border-red-500 w-10 h-10 md:w-auto md:h-auto md:px-2 md:py-1.5 p-0 rounded-lg animate-pulse-slow transition-all duration-300 group ${minimized ? "action-btn-minimized" : ""
+      }`}
   >
     <X className="action-btn-icon w-6 h-6 md:w-4 md:h-4 md:mr-2.5 group-hover:rotate-90 transition-transform duration-300" />
     <span className="hidden md:inline transition-opacity duration-300">
@@ -273,9 +250,8 @@ const CloseButton = ({ onClick, minimized = false }) => (
 const BackToHomeButton = ({ onClick, minimized = false }) => (
   <Button
     onClick={onClick}
-    className={`action-btn action-btn-back-to-home bg-gray-900 hover:bg-gray-800 border border-gray-700 hover:border-purple-500 text-purple-500 w-10 h-10 md:w-auto md:h-auto md:px-3 md:py-1.5 p-0 rounded-lg animate-pulse-slow transition-all duration-300 group ${
-      minimized ? "action-btn-minimized" : ""
-    }`}
+    className={`action-btn action-btn-back-to-home bg-gray-900 hover:bg-gray-800 border border-gray-700 hover:border-purple-500 text-purple-500 w-10 h-10 md:w-auto md:h-auto md:px-3 md:py-1.5 p-0 rounded-lg animate-pulse-slow transition-all duration-300 group ${minimized ? "action-btn-minimized" : ""
+      }`}
   >
     <ArrowLeft className="action-btn-icon w-6 h-6 md:w-4 md:h-4 md:mr-1.5 group-hover:-translate-x-1 transition-transform duration-300" />
     <span className="hidden md:inline transition-opacity duration-300">
@@ -677,9 +653,8 @@ const ImageProjectCard = ({ project, index = 0 }) => {
           transform: isVisible
             ? `translateY(${parallaxOffset}px)`
             : "translateY(30px)",
-          transition: `opacity 0.6s ease-out ${
-            index * 0.1
-          }s, transform 0.3s ease-out`,
+          transition: `opacity 0.6s ease-out ${index * 0.1
+            }s, transform 0.3s ease-out`,
         }}
       >
         <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-xl blur opacity-50 group-hover:opacity-100 transition duration-500"></div>
@@ -741,9 +716,8 @@ const ImageProjectCard = ({ project, index = 0 }) => {
               {project.images.map((_, idx) => (
                 <div
                   key={idx}
-                  className={`w-[6.16px] h-[6.16px] rounded-full ${
-                    currentIndex === idx ? "bg-white" : "bg-white/50"
-                  }`}
+                  className={`w-[6.16px] h-[6.16px] rounded-full ${currentIndex === idx ? "bg-white" : "bg-white/50"
+                    }`}
                 />
               ))}
             </div>
@@ -771,8 +745,88 @@ const Portfolio2x3 = () => {
   const [videoLoadMoreCount, setVideoLoadMoreCount] = useState(0);
   const [isButtonsMinimized, setIsButtonsMinimized] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(0);
+  const [eduLang, setEduLang] = useState("id");
+  const [translatedEdu, setTranslatedEdu] = useState(null);
+  const [isTranslatingEdu, setIsTranslatingEdu] = useState(false);
+  const [eduTranslateError, setEduTranslateError] = useState(null);
   const isMobileDevice = useIsMobileDevice();
   const portfolioTitleRef = useRef(null);
+
+  const eduTranslationStorageKey = `edu-tr-en:${education.length}:${experiences.length}:${JSON.stringify({ education, experiences }).length}`;
+
+  const translateEducationToEnglish = useCallback(async () => {
+    setEduTranslateError(null);
+
+    if (translatedEdu) {
+      setEduLang("en");
+      try {
+        localStorage.setItem("edu-preferred-lang", "en");
+      } catch {}
+      return;
+    }
+
+    try {
+      const cached = sessionStorage.getItem(eduTranslationStorageKey);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed?.education) && Array.isArray(parsed?.experiences)) {
+          setTranslatedEdu(parsed);
+          setEduLang("en");
+          localStorage.setItem("edu-preferred-lang", "en");
+          return;
+        }
+      }
+    } catch {}
+
+    setIsTranslatingEdu(true);
+    try {
+      const res = await fetch("/api/translate?section=education&to=en");
+      const data = await res.json();
+      if (!res.ok || !Array.isArray(data?.education) || !Array.isArray(data?.experiences)) {
+        throw new Error(data?.error || "Translation failed");
+      }
+
+      const translated = {
+        education: data.education,
+        experiences: data.experiences,
+      };
+      setTranslatedEdu(translated);
+      setEduLang("en");
+
+      try {
+        sessionStorage.setItem(eduTranslationStorageKey, JSON.stringify(translated));
+        localStorage.setItem("edu-preferred-lang", "en");
+      } catch {}
+    } catch (err) {
+      setEduTranslateError(
+        err?.message || "Failed to translate. Please try again."
+      );
+    } finally {
+      setIsTranslatingEdu(false);
+    }
+  }, [translatedEdu, eduTranslationStorageKey]);
+
+  const handleEduLanguageChange = (nextLang) => {
+    if (nextLang === eduLang && !eduTranslateError) return;
+    if (nextLang === "id") {
+      setEduLang("id");
+      setEduTranslateError(null);
+      try {
+        localStorage.setItem("edu-preferred-lang", "id");
+      } catch {}
+      return;
+    }
+    translateEducationToEnglish();
+  };
+
+  useEffect(() => {
+    if (expandedSection !== "education") return;
+    try {
+      if (localStorage.getItem("edu-preferred-lang") === "en" && eduLang !== "en") {
+        translateEducationToEnglish();
+      }
+    } catch {}
+  }, [expandedSection, eduLang, translateEducationToEnglish]);
 
   // Pagination hooks
   const imagePagination = usePagination(
@@ -976,18 +1030,30 @@ const Portfolio2x3 = () => {
           My <span className="text-purple-500">Portfolio</span>
         </h2>
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8 bg-transparent gap-4">
+          <TabsList className="flex flex-wrap justify-center w-full max-w-3xl mx-auto mb-8 bg-transparent border-gray-800 gap-2 sm:gap-6">
             <TabsTrigger
               value="images"
-              className="text-gray-400 data-[state=active]:text-white pb-2 transition-all duration-300 bg-transparent border-b-2 border-transparent data-[state=active]:border-purple-500 hover:text-purple-400 hover:border-purple-400 cursor-pointer"
+              className="text-xs sm:text-base px-2 sm:px-4 text-gray-400 data-[state=active]:text-white pb-2 transition-all duration-300 bg-transparent border-b-2 border-transparent data-[state=active]:border-purple-500 hover:text-purple-400 hover:border-purple-400 cursor-pointer"
             >
               Image Gallery
             </TabsTrigger>
             <TabsTrigger
               value="videos"
-              className="text-gray-400 data-[state=active]:text-white pb-2 transition-all duration-300 bg-transparent border-b-2 border-transparent data-[state=active]:border-purple-500 hover:text-purple-400 hover:border-purple-400 cursor-pointer"
+              className="text-xs sm:text-base px-2 sm:px-4 text-gray-400 data-[state=active]:text-white pb-2 transition-all duration-300 bg-transparent border-b-2 border-transparent data-[state=active]:border-purple-500 hover:text-purple-400 hover:border-purple-400 cursor-pointer"
             >
               Video Projects
+            </TabsTrigger>
+            <TabsTrigger
+              value="youtube"
+              className="text-xs sm:text-base px-2 sm:px-4 text-gray-400 data-[state=active]:text-white pb-2 transition-all duration-300 bg-transparent border-b-2 border-transparent data-[state=active]:border-purple-500 hover:text-purple-400 hover:border-purple-400 cursor-pointer"
+            >
+              YouTube Channels
+            </TabsTrigger>
+            <TabsTrigger
+              value="github"
+              className="text-xs sm:text-base px-2 sm:px-4 text-gray-400 data-[state=active]:text-white pb-2 transition-all duration-300 bg-transparent border-b-2 border-transparent data-[state=active]:border-purple-500 hover:text-purple-400 hover:border-purple-400 cursor-pointer"
+            >
+              GitHub Projects
             </TabsTrigger>
           </TabsList>
           <TabsContent value="images" className="space-y-6">
@@ -1034,86 +1100,172 @@ const Portfolio2x3 = () => {
               </>
             )}
           </TabsContent>
+          <TabsContent value="youtube" className="space-y-6">
+            {activeTab === "youtube" && <YouTubeShowcase />}
+          </TabsContent>
+          <TabsContent value="github" className="space-y-6">
+            {activeTab === "github" && <GitHubShowcase />}
+          </TabsContent>
         </Tabs>
       </div>
       <BackToTopButton />
     </div>
   );
 
-  const renderEducationContent = () => (
-    <div className="min-h-screen p-8 bg-black education-tab-container">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-white mb-12 text-center section-title">
-          Education & <span className="text-purple-500">Experience</span>
-        </h2>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div>
-            <h3 className="text-2xl md:text-3xl font-semibold text-blue-400 mb-6 section-subtitle">
-              Education
-            </h3>
-            <div className="space-y-6">
-              {education.map((edu) => (
-                <GlowCard
-                  key={edu.id}
-                  gradientClass={edu.gradientClass}
-                  className="education-card"
+  const renderEducationContent = () => {
+    const displayedEducation =
+      eduLang === "en" && translatedEdu?.education
+        ? translatedEdu.education
+        : education;
+    const displayedExperiences =
+      eduLang === "en" && translatedEdu?.experiences
+        ? translatedEdu.experiences
+        : experiences;
+
+    return (
+      <div className="min-h-screen p-8 bg-black education-tab-container">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col items-center gap-4 mb-10">
+            <h2 className="text-4xl md:text-5xl font-bold text-white text-center section-title">
+              Education & <span className="text-purple-500">Experience</span>
+            </h2>
+
+            {/* Auto-Translate Toggle (ID / EN) */}
+            <div
+              className="inline-flex items-center gap-1.5 bg-gray-900/90 border border-gray-700 rounded-lg p-1 text-xs"
+              role="group"
+              aria-label="Education and Experience language"
+            >
+              <span className="inline-flex items-center pl-1.5 pr-0.5 text-purple-400">
+                {isTranslatingEdu ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Languages className="w-3.5 h-3.5" />
+                )}
+              </span>
+              <button
+                type="button"
+                onClick={() => handleEduLanguageChange("id")}
+                disabled={isTranslatingEdu}
+                className={`px-2.5 py-1 rounded-md font-medium transition-all duration-200 cursor-pointer ${
+                  eduLang === "id"
+                    ? "bg-purple-600 text-white shadow-sm"
+                    : "text-gray-400 hover:text-white"
+                }`}
+              >
+                ID
+              </button>
+              <button
+                type="button"
+                onClick={() => handleEduLanguageChange("en")}
+                disabled={isTranslatingEdu}
+                className={`px-2.5 py-1 rounded-md font-medium transition-all duration-200 cursor-pointer ${
+                  eduLang === "en"
+                    ? "bg-purple-600 text-white shadow-sm"
+                    : "text-gray-400 hover:text-white"
+                }`}
+              >
+                {isTranslatingEdu ? "Translating..." : "EN"}
+              </button>
+            </div>
+
+            {eduLang === "en" && translatedEdu && (
+              <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-lg bg-purple-950/30 border border-purple-500/30 text-xs text-purple-200">
+                <span>Auto-translated to English</span>
+                <span>•</span>
+                <button
+                  type="button"
+                  onClick={() => handleEduLanguageChange("id")}
+                  className="text-purple-400 hover:text-purple-300 underline cursor-pointer"
                 >
-                  <div className="flex items-start gap-4">
-                    <img
-                      src={edu.icon}
-                      alt={`${edu.institution} logo`}
-                      className="w-8 h-8 mt-1 education-icon"
-                    />
-                    <div className="education-content">
-                      <h3 className="text-xl font-bold text-white education-title">
-                        {edu.degree}
+                  View Original (ID)
+                </button>
+              </div>
+            )}
+
+            {eduTranslateError && (
+              <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-lg bg-red-950/30 border border-red-500/30 text-xs text-red-300">
+                <span>{eduTranslateError}</span>
+                <button
+                  type="button"
+                  onClick={translateEducationToEnglish}
+                  className="text-red-200 hover:text-white underline cursor-pointer"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <h3 className="text-2xl md:text-3xl font-semibold text-blue-400 mb-6 section-subtitle">
+                Education
+              </h3>
+              <div className="space-y-6">
+                {displayedEducation.map((edu) => (
+                  <GlowCard
+                    key={edu.id}
+                    gradientClass={edu.gradientClass}
+                    className="education-card"
+                  >
+                    <div className="flex items-start gap-4">
+                      <img
+                        src={edu.icon}
+                        alt={`${edu.institution} logo`}
+                        className="w-8 h-8 mt-1 education-icon"
+                      />
+                      <div className="education-content">
+                        <h3 className="text-xl font-bold text-white education-title">
+                          {edu.degree}
+                        </h3>
+                        <p className="text-blue-400 font-medium education-institution">
+                          {edu.institution}
+                        </p>
+                        <p className="text-gray-400 text-sm education-year">
+                          {edu.year}
+                        </p>
+                      </div>
+                    </div>
+                  </GlowCard>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="text-2xl md:text-3xl font-semibold text-purple-400 mb-6 section-subtitle">
+                Experience
+              </h3>
+              <div className="space-y-6">
+                {displayedExperiences.map((exp) => (
+                  <GlowCard
+                    key={exp.id}
+                    gradientClass={exp.gradientClass}
+                    className="experience-card"
+                  >
+                    <div className="experience-header">
+                      <h3 className="text-xl font-bold text-white experience-title">
+                        {exp.title}
                       </h3>
-                      <p className="text-blue-400 font-medium education-institution">
-                        {edu.institution}
+                      <p className="text-purple-400 font-medium experience-company">
+                        {exp.company}
                       </p>
-                      <p className="text-gray-400 text-sm education-year">
-                        {edu.year}
+                      <p className="text-gray-400 text-sm experience-year">
+                        {exp.year}
                       </p>
                     </div>
-                  </div>
-                </GlowCard>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h3 className="text-2xl md:text-3xl font-semibold text-purple-400 mb-6 section-subtitle">
-              Experience
-            </h3>
-            <div className="space-y-6">
-              {experiences.map((exp) => (
-                <GlowCard
-                  key={exp.id}
-                  gradientClass={exp.gradientClass}
-                  className="experience-card"
-                >
-                  <div className="experience-header">
-                    <h3 className="text-xl font-bold text-white experience-title">
-                      {exp.title}
-                    </h3>
-                    <p className="text-purple-400 font-medium experience-company">
-                      {exp.company}
+                    <p className="text-gray-300 experience-description">
+                      {exp.description}
                     </p>
-                    <p className="text-gray-400 text-sm experience-year">
-                      {exp.year}
-                    </p>
-                  </div>
-                  <p className="text-gray-300 experience-description">
-                    {exp.description}
-                  </p>
-                </GlowCard>
-              ))}
+                  </GlowCard>
+                ))}
+              </div>
             </div>
           </div>
         </div>
+        <BackToTopButton />
       </div>
-      <BackToTopButton />
-    </div>
-  );
+    );
+  };
 
   const renderContactContent = () => (
     <div className="min-h-screen p-8 bg-black flex items-center justify-center contact-stars-background relative overflow-hidden">
@@ -1235,11 +1387,11 @@ const Portfolio2x3 = () => {
           />
           {(expandedSection === "portfolio" ||
             expandedSection === "contact") && (
-            <BackToHomeButton
-              onClick={() => setExpandedSection("home")}
-              minimized={isMinimized}
-            />
-          )}
+              <BackToHomeButton
+                onClick={() => setExpandedSection("home")}
+                minimized={isMinimized}
+              />
+            )}
           {renderContent()}
         </div>
       )}

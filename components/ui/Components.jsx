@@ -112,6 +112,7 @@ export const TabsTrigger = ({ children, value, className = "" }) => {
   return (
     <button
       onClick={() => setActiveTab(value)}
+      data-state={isActive ? "active" : "inactive"}
       className={`px-4 py-2 font-medium transition-all duration-200 border-b-2 ${
         isActive
           ? "border-blue-600 text-blue-600"
