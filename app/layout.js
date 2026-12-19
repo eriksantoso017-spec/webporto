@@ -49,7 +49,7 @@ export const metadata = {
     template: "%s | Erik Santoso",
   },
   description:
-    "Hello, I'm Erik Santoso. Undergraduate Communication Student. Part time designer and video editor. Full time Unemployer. Enjoy learning new things. Passionate about technology, editing, design, cyber security, OSINT and finance.",
+    "Hello, I'm Erik Santoso. Undergraduate Communication Student. Part time designer and video editor. Full time student. Enjoy learning new things. Passionate about technology, editing, design, vibe code and finance.",
   keywords: [
     "Erik Santoso",
     "Portfolio",
@@ -71,7 +71,7 @@ export const metadata = {
     siteName: "Erik Santoso Portfolio",
     title: "Erik Santoso - Portfolio",
     description:
-      "Hello, I'm Erik Santoso. Undergraduate Communication Student. Part time designer and video editor. Full time Unemployer. Enjoy learning new things. Passionate about technology, editing, design, cyber security, OSINT and finance.",
+      "Hello, I'm Erik Santoso. Undergraduate Communication Student. Part time designer and video editor. Full time student. Enjoy learning new things. Passionate about technology, editing, design, vibe code and finance.",
     images: [
       {
         url: `${baseUrl}/logo-erik-512.png`,
@@ -85,7 +85,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Erik Santoso - Portfolio",
     description:
-      "Hello, I'm Erik Santoso. Undergraduate Communication Student. Part time designer and video editor. Full time Unemployer. Enjoy learning new things. Passionate about technology, editing, design, cyber security, OSINT and finance.",
+      "Hello, I'm Erik Santoso. Undergraduate Communication Student. Part time designer and video editor. Full time student. Enjoy learning new things. Passionate about technology, editing, design, vibe code and finance.",
     images: [`${baseUrl}/logo-erik-512.png`],
   },
   robots: {

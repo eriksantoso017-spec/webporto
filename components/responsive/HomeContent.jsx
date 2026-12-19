@@ -146,9 +146,9 @@ export const HomeSubtitleVariants = () => ({
 export const HomeDescriptionVariants = () => ({
   full: (
     <>
-      Part time designer and video editor. Full time Unemployer. Enjoy
-      learning new things. Passionate about technology, editing, design,
-      cyber security, OSINT and finance.
+      Part time designer and video editor. Full time student. Enjoy learning
+      new things. Passionate about technology, editing, design, vibe code and
+      finance.
     </>
   ),
   "break-271-280": (
@@ -157,15 +157,13 @@ export const HomeDescriptionVariants = () => ({
       <br />
       video editor. Full time
       <br />
-      Unemployer. Enjoy learning
+      student. Enjoy learning
       <br />
       new things. Passionate about
       <br />
       technology, editing, design,
       <br />
-      cyber security, OSINT and
-      <br />
-      finance.
+      vibe code and finance.
     </>
   ),
   "break-221-270": (
@@ -174,7 +172,7 @@ export const HomeDescriptionVariants = () => ({
       <br />
       and video editor.
       <br />
-      Full time Unemployer.
+      Full time student.
       <br />
       Enjoy learning new
       <br />
@@ -182,9 +180,7 @@ export const HomeDescriptionVariants = () => ({
       <br />
       technology, editing, design,
       <br />
-      cyber security, OSINT
-      <br />
-      and finance.
+      vibe code and finance.
     </>
   ),
   "break-151-220": (
@@ -197,7 +193,7 @@ export const HomeDescriptionVariants = () => ({
       <br />
       Full time
       <br />
-      Unemployer. Enjoy
+      student. Enjoy
       <br />
       learning new
       <br />
@@ -207,9 +203,7 @@ export const HomeDescriptionVariants = () => ({
       <br />
       editing, design,
       <br />
-      cyber security,
-      <br />
-      OSINT and
+      vibe code and
       <br />
       finance.
     </>
@@ -232,7 +226,7 @@ export const HomeDescriptionVariants = () => ({
       <br />
       time
       <br />
-      Unemployer.
+      student.
       <br />
       Enjoy
       <br />
@@ -252,11 +246,9 @@ export const HomeDescriptionVariants = () => ({
       <br />
       design,
       <br />
-      cyber
+      vibe
       <br />
-      security,
-      <br />
-      OSINT
+      code
       <br />
       and
       <br />
@@ -297,13 +289,11 @@ export const HomeDescriptionVariants = () => ({
       <br />
       e
       <br />
-      Un
+      stu
       <br />
-      emp
+      den
       <br />
-      loy
-      <br />
-      er.
+      t.
       <br />
       Enj
       <br />
@@ -353,19 +343,13 @@ export const HomeDescriptionVariants = () => ({
       <br />
       ,
       <br />
-      cyb
+      vib
       <br />
-      er
+      e
       <br />
-      sec
+      cod
       <br />
-      uri
-      <br />
-      ty,
-      <br />
-      OSI
-      <br />
-      NT
+      e
       <br />
       and
       <br />
@@ -379,7 +363,7 @@ export const HomeDescriptionVariants = () => ({
   "break-90": (
     <span className="home-description-break-90-text">
       {splitToChars(
-        "Part time designer and video editor. Full time Unemployer. Enjoy learning new things. Passionate about technology, editing, design, cyber security, OSINT and finance.",
+        "Part time designer and video editor. Full time student. Enjoy learning new things. Passionate about technology, editing, design, vibe code and finance.",
         "home-char"
       )}
     </span>
