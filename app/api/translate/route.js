@@ -32,7 +32,13 @@ async function translateEducationSection(targetLang = "en") {
   }
 
   const normalizeYear = (year = "") =>
-    year.replace(/\bsekarang\b/gi, "Present").replace(/\bkini\b/gi, "Present");
+    year
+      .replace(/\bsekarang\b/gi, "Present")
+      .replace(/\bkini\b/gi, "Present")
+      .replace(/\bmei\b/gi, "May")
+      .replace(/\bagu\b/gi, "Aug")
+      .replace(/\bokt\b/gi, "Oct")
+      .replace(/\bdes\b/gi, "Dec");
 
   const [translatedEducation, translatedExperiences] = await Promise.all([
     Promise.all(

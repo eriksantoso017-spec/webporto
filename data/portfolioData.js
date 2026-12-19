@@ -275,12 +275,39 @@ export const educationList = [
 export const experienceList = [
   {
     id: 1,
-    title: "Designer",
+    title: "Content Creator & Producer — Prion (YouTube Shorts)",
+    company: "Prion · youtube.com/@prion17",
+    year: "2026–Sekarang",
+    description:
+      "Riset, verifikasi fakta, menulis, dan memproduksi Shorts cerita sepak bola berbahasa Indonesia (1–2 menit) dari awal sampai akhir: riset topik, verifikasi sumber, penulisan naskah, arahan visual, caption karaoke, sound design, dan paket upload. Mencapai 12.651 views dari 10 video pertama (November 2026) dengan retensi penonton per video 41–94%. Menganalisis data retensi per video dan merevisi hook serta struktur naskah berdasarkan data tersebut.",
+    gradientClass: "from-purple-600 to-pink-600",
+  },
+  {
+    id: 2,
+    title: "Content Creator & Producer — Pixel Pitch (YouTube Shorts)",
+    company: "Pixel Pitch · youtube.com/@pixelpicth",
+    year: "Des 2026–Sekarang",
+    description:
+      "Menulis naskah bahasa Inggris orisinal untuk penonton global, bukan menerjemahkan draf bahasa Indonesia; tiga video terbit di minggu pertama kanal (8–10 Desember 2026). Memverifikasi klaim topikal ke dokumen primer dan pemberitaan tepercaya sebelum menulis naskah, termasuk putusan regulasi 958 halaman untuk video penjelasan kasus keuangan Manchester City. Mengarahkan alur produksi berbantuan AI dan meninjau semua output AI untuk akurasi dan kualitas bahasa sebelum rilis.",
+    gradientClass: "from-blue-600 to-purple-600",
+  },
+  {
+    id: 3,
+    title: "Design, Multimedia & Documentation Staff",
     company: "Brawijaya English Tournament 2023",
     year: "2023",
     description:
-      "Mengubah tema website BET 2023 dan mendesain beberapa konten instagram",
+      "Mengubah tema website BET 2023 dan mendesain konten Instagram untuk turnamen berbahasa Inggris pada 19–21 Mei 2023, serta memproduksi dokumentasi visual dan multimedia sebagai bagian dari divisi design, multimedia, and documentation dengan tenggat acara yang tetap.",
     gradientClass: "from-purple-600 to-pink-600",
+  },
+  {
+    id: 4,
+    title: "Staf Magang Biro Digital, Komunikasi & Visual",
+    company: "Eksekutif Mahasiswa Universitas Brawijaya (EM UB)",
+    year: "2022",
+    description:
+      "Mendukung pekerjaan komunikasi digital dan konten visual untuk badan eksekutif mahasiswa universitas (Kabinet Optimasi Cita, periode 2022).",
+    gradientClass: "from-blue-700 to-amber-500",
   },
 ];
 
