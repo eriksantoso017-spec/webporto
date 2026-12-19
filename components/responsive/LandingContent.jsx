@@ -58,36 +58,34 @@ export const LandingTitleVariants = () => ({
 
 // Landing Subtitle Variants
 export const LandingSubtitleVariants = () => ({
-  full: "I hate being responsible-Ekko",
+  full: "I stand on my own feet",
   "break-100-140": (
     <>
-      I hate being respon-
+      I stand on
       <br />
-      sible-
+      my own
       <br />
-      Ekko
+      feet
     </>
   ),
   "break-90-99": (
     <>
       I
       <br />
-      hate
+      stand
       <br />
-      being
+      on
       <br />
-      res-
+      my
       <br />
-      pon-
+      own
       <br />
-      sible-
-      <br />
-      Ekko
+      feet
     </>
   ),
   vertical: (
     <span className="landing-subtitle-vertical-text">
-      {splitToChars("I hate being responsible-Ekko", "landing-char")}
+      {splitToChars("I stand on my own feet", "landing-char")}
     </span>
   ),
 });
